@@ -1,0 +1,26 @@
+name: Diagnose Nizza Routes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Nizza diagnostics
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python diagnose_nizza_routes.py
