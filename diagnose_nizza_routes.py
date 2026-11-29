@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Diagnose GTFS connections to Nizza Monferrato on 7 December 2026."""
 from datetime import date
+import piemonte_route_search_v3 as v3
 import test_tog_december_2026_v2 as rail
 
 DAY = date(2026, 12, 7)
@@ -81,6 +82,30 @@ def main():
                     "  Ankomst Nizza:",
                     rail.clock(second[-1]["arrival"])
                 )
+
+
+    print("\n=== NY RUTESØGNING V3 ===")
+
+    routes = v3.find_routes(
+        edges, starts, destination, READY, limit=10
+    )
+
+    if not routes:
+        print("Ingen forbindelser til Nizza fundet")
+
+    for index, route in enumerate(routes, 1):
+        print(f"\nForbindelse {index}")
+        show_connection(route, stops)
+
+        transfers = sum(
+            a["trip_id"] != b["trip_id"]
+            for a, b in zip(route, route[1:])
+        )
+
+        print(
+            f"Ankomst Nizza: {rail.clock(route[-1]['arrival'])}"
+            f" | Togskift: {transfers}"
+        )
 
 
 if __name__ == "__main__":
