@@ -49,4 +49,39 @@ def main():
             print("Ingen forbindelse til mellemstation")
             continue
 
-        for first
+        for first in first_legs:
+            arrival = first[-1]["arrival"]
+
+            onward = rail.options(
+                edges, via_ids, destination,
+                arrival + 10, limit=10
+            )
+
+            print(
+                f"\nAnkomst {station}: {rail.clock(arrival)}"
+            )
+            show_connection(first, stops)
+
+            if not onward:
+                print("Ingen videre forbindelse fundet")
+                continue
+
+            for second in onward:
+                wait = second[0]["departure"] - arrival
+
+                if not 10 <= wait <= 45:
+                    continue
+
+                print(
+                    f"\n  Skiftetid: {wait} minutter"
+                )
+                show_connection(second, stops)
+
+                print(
+                    "  Ankomst Nizza:",
+                    rail.clock(second[-1]["arrival"])
+                )
+
+
+if __name__ == "__main__":
+    main()
