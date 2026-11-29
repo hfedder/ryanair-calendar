@@ -96,7 +96,7 @@ def main():
 
         if (
             nizza is not None
-            and nizza[-1]['arrival'] <= fastest_arrival + 45
+            and nizza[-1]['arrival'] <= fastest_arrival + 70
             and len(nizza) - 1 <= fastest_transfers + 1
         ):
             chosen = 'NIZZA MONFERRATO'
