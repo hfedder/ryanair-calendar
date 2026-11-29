@@ -210,7 +210,7 @@ def options(edges, start_ids, target_ids, ready, limit=2):
                 break
             if dest in visited:
                 continue
-            key = (dest, legs + 1, trip, end, visited)
+            key = (dest, legs + 1, trip, end // 10)
             if key in seen:
                 continue
             seen.add(key)
