@@ -1,22 +1,22 @@
 {
-  "generated_utc": "2026-12-06T05:52:25.759129+00:00",
+  "generated_utc": "2026-12-07T06:02:12.532364+00:00",
   "source": "https://services-api.ryanair.com/timtbl/3/schedules/{origin}/{destination}/years/{year}/months/{month}",
   "publish_requested": true,
   "published": true,
   "months": [
     {
       "route": "CPH->BGY 2026-12",
-      "flights": 48,
+      "flights": 46,
       "ok": true
     },
     {
       "route": "BGY->CPH 2026-12",
-      "flights": 48,
+      "flights": 46,
       "ok": true
     },
     {
       "route": "CPH->TRN 2026-12",
-      "flights": 11,
+      "flights": 10,
       "ok": true
     },
     {
@@ -247,11 +247,11 @@
   ],
   "errors": [],
   "counts": {
-    "CPH->BGY": 764,
-    "BGY->CPH": 764,
-    "CPH->TRN": 108,
+    "CPH->BGY": 762,
+    "BGY->CPH": 762,
+    "CPH->TRN": 107,
     "TRN->CPH": 108
   },
   "status": "validated_structure_not_completeness",
-  "total_flights": 1744
+  "total_flights": 1739
 }
