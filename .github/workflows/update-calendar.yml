@@ -51,7 +51,8 @@ jobs:
           print("Total flights:", report["total_flights"])
           print("Routes:", report["counts"])
           PY
-
+      - name: Security validate ICS
+        run: python validate_ics_security.py Ryanair_TRN_BGY_CPH_verificerede_afgange.ics
       - name: Commit calendar files
         run: |
           git config user.name "Ryanair Calendar Bot"
