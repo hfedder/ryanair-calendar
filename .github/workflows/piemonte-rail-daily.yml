@@ -43,6 +43,9 @@ jobs:
           assert len(data) > 100, 'Empty ICS'
           print('Publication gate passed:', r['recommended'], 'recommended;', r['alternatives'], 'alternatives')
           PY
+      - name: Security validate ICS
+        run: python validate_ics_security.py Piemonte_tog_fast90_v2_candidate.ics
+        
       - name: Upload candidate and validation
         uses: actions/upload-artifact@v4
         with:
