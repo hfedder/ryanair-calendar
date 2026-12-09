@@ -1,0 +1,28 @@
+name: Test ICS Security
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Ryanair calendar
+        run: |
+          python validate_ics_security.py Ryanair_TRN_BGY_CPH_verificerede_afgange.ics
+
+      - name: Validate Piemonte calendar
+        run: |
+          python validate_ics_security.py Piemonte_tog_rolling.ics
