@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Build 365-day candidate
-        run: python -u piemonte_rolling_rail_fast90_v2.py --days 365
+        run: python -u piemonte_rolling_rail_fast90_v2.py --days 120
       - name: Validate candidate before publication
         run: |
           python - <<'PY'
